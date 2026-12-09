@@ -1,1 +1,1 @@
-obj-m += ocprobe.o
+obj-m += ocprobe.o oc_patch.o
