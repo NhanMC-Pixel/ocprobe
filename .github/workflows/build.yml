@@ -13,8 +13,10 @@ jobs:
             export PATH=/opt/ddk/clang/clang-r510928/bin:$PATH
             make ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- \
               -C /opt/ddk/kdir/android15-6.6 M=/driver -j$(nproc) modules'
-          ls -l ocprobe.ko
+                    ls -l ocprobe.ko oc_patch.ko
       - uses: actions/upload-artifact@v4
         with:
           name: ocprobe
-          path: ocprobe.ko
+          path: |
+            ocprobe.ko
+            oc_patch.ko
